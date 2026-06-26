@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roast & Ritual — Specialty Coffee</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="nav-header" id="navHeader">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">☕</span>
+                <span class="logo-text">Roast<em>&amp;</em>Ritual</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#products" class="nav-link">Shop</a>
+                <a href="#about" class="nav-link">Our Story</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Cart Toggle Button -->
+                <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <path d="M16 10a4 4 0 01-8 0" />
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <!-- Hamburger -->
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CART DRAWER -->
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">Your cart is empty.<br />Brew something great.</p>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">RS0.00</span>
+            </div>
+            <button class="btn-checkout">Checkout</button>
+        </div>
+    </aside>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- HERO SECTION-->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <img src="images/img 1.jpg"
+                alt="Coffee being poured" class="hero-img" />
+            <div class="hero-overlay"></div>
+        </div>
+
+        <!-- Animated steam -->
+        <div class="steam-wrap" aria-hidden="true">
+            <div class="steam s1"></div>
+            <div class="steam s2"></div>
+            <div class="steam s3"></div>
+        </div>
+
+        <div class="hero-content">
+            <p class="hero-eyebrow">Single-origin · Small batch · Freshly roasted</p>
+            <h1 class="hero-heading">
+                <span class="hero-h1-light">Every sip,</span><br />
+                <span class="hero-h1-bold">a ritual.</span>
+            </h1>
+            <p class="hero-sub">
+                We source, roast, and deliver exceptional coffee<br class="hero-br" />
+                from the world's most storied farms.
+            </p>
+            <div class="hero-cta">
+                <a href="#products" class="btn-primary">Shop the Collection</a>
+                <a href="#about" class="btn-ghost">Our Story →</a>
+            </div>
+        </div>
+
+        <div class="hero-scroll-hint" aria-hidden="true">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ===========================
+       STATS STRIP
+  ============================ -->
+    <section class="stats-strip">
+        <div class="stats-inner">
+            <div class="stat"><strong>14</strong><span>Origins</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>24hr</strong><span>From roast to door</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>100%</strong><span>Arabica beans</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>12K+</strong><span>Happy customers</span></div>
+        </div>
+    </section>
+
+    <!-- ===========================
+       PRODUCTS SECTION
+  ============================ -->
+    <section class="products-section" id="products">
+        <div class="section-header">
+            <p class="section-eyebrow">The Collection</p>
+            <h2 class="section-title">Featured Coffees</h2>
+            <p class="section-sub">Each lot is cupped, scored, and roasted to its peak expression.</p>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="light">Light Roast</button>
+            <button class="filter-tab" data-filter="medium">Medium Roast</button>
+            <button class="filter-tab" data-filter="dark">Dark Roast</button>
+            <button class="filter-tab" data-filter="blend">Blends</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Cards injected by JS -->
+        </div>
+    </section>
+
+    <!-- ===========================
+       ABOUT SECTION
+  ============================ -->
+    <section class="about-section" id="about">
+        <div class="about-img-col">
+            <img src="images/img 2.jpg"
+                alt="Coffee farm" class="about-img about-img-top" />
+            <img src="images/img 3.jpg"
+                alt="Roasting coffee" class="about-img about-img-bottom" />
+        </div>
+        <div class="about-text-col">
+            <p class="section-eyebrow">Our Story</p>
+            <h2 class="section-title">Rooted in craft,<br /><em>obsessed with taste.</em></h2>
+            <p class="about-body">
+                Roast &amp; Ritual was born in a small garage roastery in 2016. We believed the space between
+                a farmer's harvest and a drinker's first sip deserved far more care than it was getting.
+            </p>
+            <p class="about-body">
+                We travel to origin twice a year — Colombia, Ethiopia, Guatemala, Indonesia — cupping
+                hundreds of lots to find the handful that belong in your cup. Our roasts are dialed in
+                on a Loring S15, pulling profiles that amplify what the bean already is.
+            </p>
+            <ul class="about-list">
+                <li>✓ &nbsp;Direct trade relationships with 12 farming families</li>
+                <li>✓ &nbsp;Roasted to order, shipped within 24 hours</li>
+                <li>✓ &nbsp;Carbon-neutral shipping on all orders</li>
+                <li>✓ &nbsp;30-day freshness guarantee</li>
+            </ul>
+            <a href="#products" class="btn-primary">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- ===========================
+       REVIEWS SECTION
+  ============================ -->
+    <section class="reviews-section" id="reviews">
+        <div class="section-header">
+            <p class="section-eyebrow">What People Say</p>
+            <h2 class="section-title">Brewed with love,<br />reviewed with honesty.</h2>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid">
+            <!-- Injected by JS -->
+        </div>
+    </section>
+
+    <!-- ===========================
+       CONTACT SECTION
+  ============================ -->
+    <section class="contact-section" id="contact">
+        <div class="contact-info">
+            <p class="section-eyebrow">Get in Touch</p>
+            <h2 class="section-title">We'd love to<br /><em>hear from you.</em></h2>
+            <p class="contact-body">Questions about an order, a wholesale inquiry,
+                or just want to talk coffee? Drop us a note.</p>
+            <div class="contact-details">
+                <div class="contact-detail">
+                    <span class="detail-icon">📍</span>
+                    <span>42 Roastery Lane, Portland OR 97201</span>
+                </div>
+                <div class="contact-detail">
+                    <span class="detail-icon">✉️</span>
+                    <span>hello@coffee.com</span>
+                </div>
+                <div class="contact-detail">
+                    <span class="detail-icon">📞</span>
+                    <span>+1 (503) 555-0192</span>
+                </div>
+            </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="Ada" />
+                    <span class="form-error" id="firstNameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" placeholder="Lovelace" />
+                    <span class="form-error" id="lastNameError"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="ada@example.com" />
+                <span class="form-error" id="emailError"></span>
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject">
+                    <option value="">Choose a topic…</option>
+                    <option value="order">Order inquiry</option>
+                    <option value="wholesale">Wholesale</option>
+                    <option value="feedback">Feedback</option>
+                    <option value="other">Other</option>
+                </select>
+                <span class="form-error" id="subjectError"></span>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell us what's on your mind…"></textarea>
+                <span class="form-error" id="messageError"></span>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Send Message</button>
+            <p class="form-success" id="formSuccess" style="display:none">
+                ✓ Message sent! We'll be in touch within one business day.
+            </p>
+        </form>
+    </section>
+
+    <!-- ===========================
+       FOOTER
+  ============================ -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="#" class="nav-logo footer-logo">
+                    <span class="logo-icon">☕</span>
+                    <span class="logo-text">Roast<em>&amp;</em>Ritual</span>
+                </a>
+                <p class="footer-tagline">From farm to cup — with intention.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram" class="social-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter / X" class="social-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Facebook" class="social-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="YouTube" class="social-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z" />
+                            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#products">Light Roast</a></li>
+                    <li><a href="#products">Medium Roast</a></li>
+                    <li><a href="#products">Dark Roast</a></li>
+                    <li><a href="#products">Blends</a></li>
+                    <li><a href="#products">Gift Sets</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#">Wholesale</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-links-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Brew Guides</a></li>
+                    <li><a href="#">Subscription</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Roast &amp; Ritual. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
